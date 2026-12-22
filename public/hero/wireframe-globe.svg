@@ -1,0 +1,26 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="198" height="198" viewBox="0 0 198 198" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="decor / wireframe globe (rotates)">
+<circle id="Ellipse" cx="99" cy="99" r="98.67" stroke-width="0.66" stroke="#4D7CFF" stroke-opacity="0.9"/>
+<mask id="stroke0_0_4" fill="white">
+<path d="M176.22 99C176.22 153.676 141.647 198 99 198C56.3526 198 21.78 153.676 21.78 99C21.78 44.3238 56.3526 0 99 0C141.647 0 176.22 44.3238 176.22 99Z"/>
+</mask>
+<ellipse id="Ellipse_2" cx="99" cy="99" rx="77.22" ry="99" stroke-width="1.32" stroke="#4D7CFF" stroke-opacity="0.9" mask="url(#stroke0_0_4)"/>
+<mask id="stroke1_0_4" fill="white">
+<path d="M148.5 99C148.5 153.676 126.338 198 99 198C71.6619 198 49.5 153.676 49.5 99C49.5 44.3238 71.6619 6.87009e-06 99 6.87009e-06C126.338 6.87009e-06 148.5 44.3238 148.5 99Z"/>
+</mask>
+<ellipse id="Ellipse_3" cx="99" cy="99" rx="49.5" ry="99" stroke-width="1.32" stroke="#4D7CFF" stroke-opacity="0.9" mask="url(#stroke1_0_4)"/>
+<mask id="stroke2_0_4" fill="white">
+<path d="M118.8 99.0001C118.8 153.676 109.935 198 99 198C88.0648 198 79.2 153.676 79.2 99.0001C79.2 44.3239 88.0648 5.53942e-05 99 5.53942e-05C109.935 5.53942e-05 118.8 44.3239 118.8 99.0001Z"/>
+</mask>
+<ellipse id="Ellipse_4" cx="99" cy="99.0001" rx="19.8" ry="99" stroke-width="1.32" stroke="#4D7CFF" stroke-opacity="0.9" mask="url(#stroke2_0_4)"/>
+<mask id="stroke3_0_4" fill="white">
+<path d="M198 99C198 132.899 153.676 160.38 99 160.38C44.3238 160.38 0 132.899 0 99C0 65.1008 44.3238 37.62 99 37.62C153.676 37.62 198 65.1008 198 99Z"/>
+</mask>
+<ellipse id="Ellipse_5" cx="99" cy="99" rx="99" ry="61.38" stroke-width="1.32" stroke="#4D7CFF" stroke-opacity="0.9" mask="url(#stroke3_0_4)"/>
+<mask id="stroke4_0_4" fill="white">
+<path d="M198 99C198 114.309 153.676 126.72 99 126.72C44.3238 126.72 7.05263e-06 114.309 7.05263e-06 99C7.05263e-06 83.6906 44.3238 71.28 99 71.28C153.676 71.28 198 83.6906 198 99Z"/>
+</mask>
+<ellipse id="Ellipse_6" cx="99" cy="99" rx="99" ry="27.72" stroke-width="1.32" stroke="#4D7CFF" stroke-opacity="0.9" mask="url(#stroke4_0_4)"/>
+<rect id="Rectangle" x="2.09295e-05" y="99" width="198" height="0.66" fill="#1A4FD0" fill-opacity="0.9"/>
+</g>
+</svg>

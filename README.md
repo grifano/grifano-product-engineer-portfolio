@@ -1,0 +1,18 @@
+# Serhii Orlenko: Product Design Engineer portfolio
+
+Portfolio site built with Next.js, TypeScript and CSS Modules.
+
+## Run locally
+
+```bash
+npm install
+npm run dev -- --port 3100
+```
+
+Then open http://localhost:3100.
+
+## Structure
+
+- `src/app`: layout, page and design tokens (`globals.css`)
+- `src/components/hero`: first screen
+- `public/hero`: assets exported from Figma
