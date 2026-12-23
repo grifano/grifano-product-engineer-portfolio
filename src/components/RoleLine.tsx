@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import styles from "./hero.module.css";
 
 const ROLES = ["prototype with AI", "mobile & web apps"];
 const TYPE_MS = 70;
@@ -40,15 +39,15 @@ export function RoleLine() {
   }, [state]);
 
   return (
-    <p className={styles.role}>
-      <span className={styles.srOnly}>{ROLES.join(", ")}</span>
-      <span className={styles.roleTyped} aria-hidden="true">
-        <span className={styles.bracket}>[</span>
-        <span className={styles.roleText}>
+    <p className="font-mono text-body">
+      <span className="sr-only">{ROLES.join(", ")}</span>
+      <span className="flex items-center gap-2" aria-hidden="true">
+        <span className="text-accent">[</span>
+        <span className="whitespace-pre empty:hidden">
           {ROLES[state.role].slice(0, state.length)}
         </span>
-        <span className={styles.caret} />
-        <span className={styles.bracket}>]</span>
+        <span className="h-lh w-2 animate-caret bg-accent-fill motion-reduce:animate-none" />
+        <span className="text-accent">]</span>
       </span>
     </p>
   );

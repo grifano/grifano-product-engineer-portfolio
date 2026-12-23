@@ -17,9 +17,8 @@ On the live site it is at `/storybook/`.
 ## Structure
 
 - `src/app`: layout, page and design tokens (`globals.css`)
-- `src/components`: components with their stories; `hero` is the first screen
+- `src/components`: components with their stories; `sections` holds page sections
 - `src/stories`: Storybook page with the tokens
 - `src/assets`: images
-- `public/hero`: assets exported from Figma
 - `CLAUDE.md`: design system rules for AI agents (in Ukrainian)
 - `docs/site-plan.md`: site plan (in Ukrainian)
