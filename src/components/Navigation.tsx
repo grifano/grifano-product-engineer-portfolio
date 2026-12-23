@@ -27,6 +27,10 @@ export interface NavigationProps {
   className?: string;
 }
 
+// Рух панелі. Клас ставимо лише на час відкриття й закриття, щоб панель не майнула
+// екраном, коли вікно звужується з ряду до кнопки.
+const motion = "max-lg:duration-500 max-lg:ease-panel motion-reduce:transition-none";
+
 const itemBase =
   "block rounded-control px-4 py-3 text-heading lg:text-button " +
   "outline-accent focus-visible:outline-2 focus-visible:outline-offset-4 " +
@@ -39,7 +43,7 @@ const itemDisabled =
 
 /**
  * Меню сайту. Від 1024 px пункти стоять у ряд, вужче — кнопка «Menu»
- * відкриває їх на весь екран.
+ * відкриває їх на весь екран: панель виїжджає справа.
  */
 export function Navigation({
   items,
@@ -48,8 +52,14 @@ export function Navigation({
   className,
 }: NavigationProps) {
   const [open, setOpen] = useState(false);
+  const [moving, setMoving] = useState(false);
   const listId = useId();
   const navRef = useRef<HTMLElement>(null);
+
+  function close() {
+    setOpen(false);
+    setMoving(true);
+  }
 
   useEffect(() => {
     if (!open) return;
@@ -60,13 +70,16 @@ export function Navigation({
 
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key !== "Escape") return;
-      setOpen(false);
+      close();
       navRef.current?.querySelector("button")?.focus();
     }
 
     // Екран став широким: меню на весь екран більше немає, прокрутку повертаємо.
     const wide = window.matchMedia("(width >= 64rem)");
-    const handleWide = () => setOpen(false);
+    const handleWide = () => {
+      setOpen(false);
+      setMoving(false);
+    };
 
     document.addEventListener("keydown", handleKeyDown);
     wide.addEventListener("change", handleWide);
@@ -84,64 +97,78 @@ export function Navigation({
       className={className}
       onBlur={(event) => {
         // Tab вийшов за межі меню: закриваємо, щоб фокус не лишився під ним.
-        if (event.relatedTarget && !navRef.current?.contains(event.relatedTarget))
-          setOpen(false);
+        const next = event.relatedTarget;
+        if (open && next && !navRef.current?.contains(next)) close();
       }}
     >
       <Button
         variant="quiet"
         aria-expanded={open}
         aria-controls={listId}
-        onClick={() => setOpen(!open)}
+        onClick={() => {
+          setOpen(!open);
+          setMoving(true);
+        }}
         className="relative z-50 font-mono uppercase lg:hidden"
       >
         {open ? "Close" : "Menu"}
         <MenuIcon />
       </Button>
-      <ul
-        id={listId}
+      {/* Обгортка обрізає панель, поки та за правим краєм: сторінка не отримує прокрутки вбік. */}
+      <div
+        onTransitionEnd={(event) => {
+          if (event.target === event.currentTarget) setMoving(false);
+        }}
         className={
-          "gap-2 max-lg:fixed max-lg:inset-0 max-lg:z-40 max-lg:flex-col max-lg:justify-center " +
-          `max-lg:overflow-y-auto max-lg:bg-canvas max-lg:p-4 lg:flex ${open ? "flex" : "hidden"}`
+          "max-lg:fixed max-lg:inset-0 max-lg:z-40 max-lg:overflow-hidden lg:contents " +
+          `${open ? "" : "max-lg:invisible"} ${moving ? "max-lg:transition-all " + motion : ""}`
         }
       >
-        {items.map((item, index) => {
-          if (item.disabled) {
-            const reasonId = `${listId}-reason-${index}`;
+        <ul
+          id={listId}
+          className={
+            "flex gap-2 max-lg:h-full max-lg:flex-col max-lg:justify-center-safe max-lg:overflow-y-auto max-lg:bg-canvas max-lg:p-4 " +
+            `${open ? "" : "max-lg:translate-x-full"} ${moving ? "max-lg:transition-transform " + motion : ""}`
+          }
+        >
+          {items.map((item, index) => {
+            if (item.disabled) {
+              const reasonId = `${listId}-reason-${index}`;
+              return (
+                <li key={item.href} className="relative">
+                  <span
+                    role="link"
+                    tabIndex={0}
+                    aria-disabled="true"
+                    aria-describedby={item.disabledReason ? reasonId : undefined}
+                    className={itemBase + itemDisabled}
+                  >
+                    {item.label}
+                  </span>
+                  {item.disabledReason && (
+                    <span id={reasonId} className="sr-only">
+                      {item.disabledReason}
+                    </span>
+                  )}
+                </li>
+              );
+            }
+            const active = item.href === activeHref;
             return (
-              <li key={item.href} className="relative">
-                <span
-                  role="link"
-                  tabIndex={0}
-                  aria-disabled="true"
-                  aria-describedby={item.disabledReason ? reasonId : undefined}
-                  className={itemBase + itemDisabled}
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  onClick={open ? close : undefined}
+                  className={itemBase + (active ? itemActive : itemDefault)}
                 >
                   {item.label}
-                </span>
-                {item.disabledReason && (
-                  <span id={reasonId} className="sr-only">
-                    {item.disabledReason}
-                  </span>
-                )}
+                </Link>
               </li>
             );
-          }
-          const active = item.href === activeHref;
-          return (
-            <li key={item.href}>
-              <Link
-                href={item.href}
-                aria-current={active ? "page" : undefined}
-                onClick={() => setOpen(false)}
-                className={itemBase + (active ? itemActive : itemDefault)}
-              >
-                {item.label}
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
+          })}
+        </ul>
+      </div>
     </nav>
   );
 }

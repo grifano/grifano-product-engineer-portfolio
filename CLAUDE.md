@@ -64,7 +64,7 @@
 - **Button** — дія або перехід (з `href` стає посиланням). `variant`: `primary`, `secondary`, `quiet`; `size`: `md`, `lg`; `disabled` з `disabledReason`, `hideReason` лишає пояснення тільки скрінрідеру.
 - **FormField** — поле з підписом: `label`, `hint`, `error`, `multiline`, `disabled` з `disabledReason`.
 - **WorkCard** — картка кейсу, вся картка — одне посилання: `title`, `description`, `image`, `href`, `disabled` з `disabledReason`.
-- **Navigation** — меню: `items`, `activeHref`. До 1024 px згортається в кнопку «Menu».
+- **Navigation** — меню: `items`, `activeHref`. До 1024 px згортається в кнопку «Menu», панель виїжджає справа.
 - **Chip** — неінтерактивна позначка, `dot` додає крапку «зараз».
 - Допоміжний без історії: `MenuIcon` (значок меню).
 
@@ -76,7 +76,7 @@
 - Бери готові компоненти замість нових.
 - Кожен інтерактивний елемент має hover, видимий focus і disabled; поле форми ще й помилку.
 - Вимкнене робимо через `aria-disabled` з поясненням в `aria-describedby`, а не атрибутом `disabled`.
-- Анімації вимикаються при `prefers-reduced-motion` (`motion-reduce:`).
+- Анімації вимикаються при `prefers-reduced-motion` (`motion-reduce:`). Крива для панелей: `ease-panel`.
 - Перший екран (`src/components/hero`) ще на CSS Modules зі старими назвами змінних. Новий код так не пиши.
 - Картинки лежать у `src/assets` і імпортуються, не з `public`.
 - Змінив компонент або токен — у тому ж кроці онови історію, docs, цей файл і розділ «Токени системи» у скілі `storybook`.
