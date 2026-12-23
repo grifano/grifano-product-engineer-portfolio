@@ -15,6 +15,8 @@ export type ContactState =
   | { status: "idle" }
   /** Введене повертаємо разом із помилками: React 19 скидає поля після action. */
   | { status: "invalid"; errors: ContactErrors; values: ContactValues }
+  /** Повідомлення не надіслано: форма лишається із введеним. */
+  | { status: "failed"; values: ContactValues }
   | { status: "success" };
 
 /** Значення полів так, як їх ввела людина. */

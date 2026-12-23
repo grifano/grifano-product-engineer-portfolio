@@ -15,17 +15,29 @@ import {
   FIELDS,
   findErrors,
   MESSAGE_LIMIT,
+  readValues,
   TRAP_FIELD,
   type ContactField,
   type ContactState,
 } from "@/lib/contact-form";
+import { CONTACT_EMAIL } from "@/lib/contacts";
 import { sendContact } from "@/lib/send-contact";
 
 const fieldId = (field: ContactField) => `contact-${field}`;
 
-async function submit(_: ContactState, formData: FormData) {
+async function submit(
+  _: ContactState,
+  formData: FormData,
+): Promise<ContactState> {
   // Спершу перевіряємо в браузері, щоб відповідь була миттєва. Сервер перевіряє ще раз.
-  return findErrors(formData) ?? sendContact(formData);
+  const invalid = findErrors(formData);
+  if (invalid) return invalid;
+  try {
+    return await sendContact(formData);
+  } catch {
+    // Немає інтернету або сервер не відповів.
+    return { status: "failed" as const, values: readValues(formData) };
+  }
 }
 
 /** Переводить фокус на поле і показує його разом із міткою. */
@@ -55,8 +67,9 @@ export function ContactForm() {
   useEffect(() => {
     sending.current = false;
     if (state.status === "invalid") summary.current?.focus();
-    // Форма зникла разом із кнопкою у фокусі: переносимо фокус на повідомлення.
-    if (state.status === "success") result.current?.focus();
+    // Повідомлення стоїть над кнопкою: фокус показує його на вузькому екрані.
+    if (state.status === "success" || state.status === "failed")
+      result.current?.focus();
   }, [state]);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -66,7 +79,7 @@ export function ContactForm() {
   }
 
   const errors = state.status === "invalid" ? state.errors : {};
-  const values = state.status === "invalid" ? state.values : undefined;
+  const values = "values" in state ? state.values : undefined;
   const field = (name: ContactField) => ({
     id: fieldId(name),
     name,
@@ -111,6 +124,18 @@ export function ContactForm() {
         >
           {state.status === "success" &&
             "Thank you, I got your message. I'll reply to your email within 24 hours."}
+          {state.status === "failed" && (
+            <p className="mb-6">
+              Your message wasn&apos;t sent. Try again or email me at{" "}
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                className="rounded-control text-accent underline outline-accent transition-colors duration-200 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 motion-reduce:transition-none"
+              >
+                {CONTACT_EMAIL}
+              </a>
+              .
+            </p>
+          )}
         </div>
 
         {state.status !== "success" && (

@@ -119,7 +119,7 @@
 
 **Лід:** Tell me about your product and who you're looking for. A few sentences are enough.
 
-**Поруч із формою:** LinkedIn ↗ (https://www.linkedin.com/in/sorlenko) і пошта.
+**Поруч із формою:** LinkedIn ↗ (https://www.linkedin.com/in/sorlenko) і пошта sorlenk@gmail.com. Обидва контакти лежать у `src/lib/contacts.ts`.
 
 **Форма:** тексти в таблиці нижче.
 
@@ -148,7 +148,7 @@
 | Успіх | Thank you, I got your message. I'll reply to your email within 24 hours. |
 | Прихований префікс помилки (лише скрінрідер) | Error: |
 | Мітка поля-пастки (на екрані не видно) | Leave this field empty |
-| Збій | Your message wasn't sent. Try again or email me at [пошта]. |
+| Збій | Your message wasn't sent. Try again or email me at sorlenk@gmail.com. |
 
 ### Поведінка форми
 
@@ -160,8 +160,6 @@
 - Лист приходить через Resend з темою «Заявка з сайту від …» (так вимагає ДЗ), адреса для відповіді береться з форми.
 
 **Компоненти:** FormField, Button. Правила перевірки лежать у `src/lib/contact-form.ts`: їх виконує і браузер, і сервер (`src/lib/send-contact.ts`).
-
-**Ще відкрито:** пошта для повідомлення про збій.
 
 ## 8. Футер · id: `footer`
 
