@@ -8,6 +8,7 @@ interface FormFieldBaseProps {
   /**
    * Текст помилки. Непорожній рядок вмикає стан помилки: межа `danger`, під полем
    * іконка й текст, на полі `aria-invalid` і зв'язок через `aria-describedby`.
+   * Перед текстом стоїть прихований префікс «Error:»: його чує лише скрінрідер.
    */
   error?: string;
   /** Вимкнене поле. Робиться через `aria-disabled` і `readOnly`, тому лишається у фокусі. */
@@ -123,7 +124,9 @@ export function FormField({
             <circle cx="8" cy="8" r="6.5" />
             <path d="M8 4.5v4M8 11.25v.01" />
           </svg>
-          {error}
+          <span>
+            <span className="sr-only">Error:</span> {error}
+          </span>
         </p>
       )}
       {showReason && (

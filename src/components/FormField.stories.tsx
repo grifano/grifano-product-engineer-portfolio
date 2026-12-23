@@ -8,6 +8,8 @@ interface StoryArgs {
   placeholder: string;
   defaultValue: string;
   multiline: boolean;
+  id?: string;
+  autoComplete?: string;
   hasError: boolean;
   error: string;
   disabled: boolean;
@@ -34,6 +36,8 @@ _Поле форми з підписом: однорядкове або бага
 | \`multiline\` | \`true\` — багаторядкове поле \`<textarea>\` | \`false\` |
 | \`disabled\` | \`true\`, \`false\` | \`false\` |
 | \`disabledReason\` | пояснення, чому поле недоступне | немає |
+| \`id\` | власний id поля, щоб на нього вело посилання зі зведення помилок | створюється сам |
+| \`autoComplete\` | що браузер підставить сам: \`name\`, \`email\`, \`organization\` | немає |
 | \`name\`, \`type\`, \`defaultValue\`, \`maxLength\` та інші атрибути | як у звичайного поля | \`type="text"\` |
 
 ## Варіанти й стани
@@ -42,7 +46,7 @@ _Поле форми з підписом: однорядкове або бага
 - Hover: заливка \`surface\`, межа \`ink\` (з помилкою лишається \`danger\`).
 - Focus: контур \`accent\` з відступом.
 - Заповнене: значення кольором \`ink\`.
-- Помилка: межа \`danger\`, під полем іконка й текст \`danger\`, на полі \`aria-invalid\` і \`aria-describedby\`.
+- Помилка: межа \`danger\`, під полем іконка й текст \`danger\`, на полі \`aria-invalid\` і \`aria-describedby\`. Перед текстом є візуально прихований префікс «Error:»: скрінрідер читає «Error: Enter an email…», на екрані його не видно.
 - Disabled: \`aria-disabled\` і \`readOnly\`, тож поле лишається у фокусі, але не змінюється. Заливка \`surface\`, межа \`line\`, текст \`ink-muted\`, під полем \`disabledReason\`. Значення такого поля форма все одно надсилає.
 
 ## Токени
@@ -57,6 +61,7 @@ _Поле форми з підписом: однорядкове або бага
 - Для ім'я, email, повідомлення та іншого тексту.
 - Підпис не заміняй підказкою всередині поля: вона зникає, коли людина пише.
 - У помилці пиши, що саме зробити: «Enter an email like name@company.com».
+- Слово «Error» у текст помилки не додавай: його вже читає прихований префікс.
 - Для вибору зі списку, прапорців і файлів компонент не підходить.
 
 ## Як брати в код
@@ -64,7 +69,7 @@ _Поле форми з підписом: однорядкове або бага
 \`\`\`tsx
 import { FormField } from "@/components/FormField";
 
-<FormField label="Email" name="email" type="email" autoComplete="email" />
+<FormField id="email" label="Email" name="email" type="email" autoComplete="email" />
 <FormField label="Message" name="message" multiline maxLength={1000} hint="Up to 1000 characters." />
 <FormField label="Email" name="email" error="Enter an email like name@company.com" />
 \`\`\`
@@ -81,6 +86,14 @@ import { FormField } from "@/components/FormField";
       description: "Значення: порожнє або заповнене поле",
     },
     multiline: { control: "boolean", type: "boolean", description: "Багаторядкове поле" },
+    id: {
+      control: "text",
+      description: "Власний id поля для посилань; порожній — створюється сам",
+    },
+    autoComplete: {
+      control: "text",
+      description: "Що браузер підставить сам: name, email, organization",
+    },
     hasError: {
       control: "boolean",
       description: "Показати помилку (лише в історії; у коді передай error)",
@@ -101,10 +114,11 @@ import { FormField } from "@/components/FormField";
     disabledReason: "The form is being sent.",
   },
   // key перемальовує поле, коли в Controls змінюється defaultValue.
-  render: ({ hasError, error, multiline, ...args }) => (
+  render: ({ hasError, error, multiline, id, ...args }) => (
     <FormField
       key={args.defaultValue}
       {...args}
+      id={id || undefined}
       multiline={multiline as true}
       error={hasError ? error : undefined}
     />
