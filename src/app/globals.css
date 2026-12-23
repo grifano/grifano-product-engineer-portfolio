@@ -1,67 +1,196 @@
-/* Tokens from the Figma UI kit: Concept B2, Prototype Lab / Bandana blue */
-:root {
-  --void: #0d0e10;
-  --panel: #17191d;
-  --photo-panel: #24272e;
-  --bandana: #1a4fd0;
-  --bandana-light: #8fb0ff;
-  --selection: #4d7cff;
-  --chalk: #ededed;
-  --steel: #8b9099;
-  --line: #2a2d33;
-  --line-soft: #2a2d338c;
-  --button-border: #3a3d44;
+@import "tailwindcss";
 
-}
+/*
+ * Дизайн-токени портфоліо. Джерело правди для значень — цей файл.
+ * Візуал узято з Figma «PDE Design», концепт B2 (UI kit 20:112).
+ * Усе названо за роллю, а не за кольором чи номером.
+ *
+ * Відступи не оголошуємо: у компонентах беремо кроки Tailwind
+ * 8, 12, 16, 24, 32 px = 2, 3, 4, 6, 8 (p-4, gap-6).
+ *
+ * static: усі змінні потрапляють у CSS завжди (потрібно сторінці токенів у Storybook).
+ */
+@theme static {
+  /* ---------- Кольори ---------- */
+  --color-*: initial;
+  --color-canvas: #0d0e10; /* фон сторінки */
+  --color-surface: #17191d; /* картки, chips, hover без заливки, вимкнені елементи */
+  --color-line: #2a2d33; /* лише декор: розділювачі, рамки карток, підкладка фото */
+  --color-accent: #8fb0ff; /* акцентний текст на темному, посилання, фокус-кільце */
+  --color-accent-fill: #1a4fd0; /* заливка основної кнопки й міток, текст на ній ink */
+  --color-ink: #ededed; /* основний текст */
+  --color-ink-muted: #8b9099; /* другорядний текст, межі полів і кнопок без заливки */
+  --color-danger: #ff8a80; /* помилка: текст і межа поля */
+  --color-frame: #4d7cff; /* лише ілюстрація: рамка виділення на фото */
 
-/* The next/font variables live on <html>, the arrow fonts hold only "→" */
-html {
+  /* ---------- Розміри тексту: розмір, висота рядка, трекінг, жирність ---------- */
+  --text-*: initial;
+
+  --text-display: clamp(1.875rem, 9.67vw, 3.75rem); /* h1; від 768 px значення нижче */
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.03em;
+  --text-display--font-weight: 500;
+
+  --text-heading: 2rem; /* 32 px, заголовок секції (h2), пункти відкритого меню */
+  --text-heading--line-height: 1.2;
+  --text-heading--letter-spacing: -0.02em;
+  --text-heading--font-weight: 500;
+
+  --text-title: 1.25rem; /* 20 px, назва в картці (h3) */
+  --text-title--line-height: 1.4;
+  --text-title--letter-spacing: -0.01em;
+  --text-title--font-weight: 500;
+
+  --text-lead: clamp(1rem, 1.389vw, 1.25rem); /* 16–20 px, лід під заголовком */
+  --text-lead--line-height: 1.5;
+  --text-lead--font-weight: 400;
+
+  --text-body: 1rem; /* 16 px, основний текст */
+  --text-body--line-height: 1.5;
+  --text-body--font-weight: 400;
+
+  --text-button: 1rem; /* 16 px, кнопка, пункт меню, лого */
+  --text-button--line-height: 1.5;
+  --text-button--font-weight: 500;
+
+  --text-caption: 0.875rem; /* 14 px, підпис поля, помилка, пояснення */
+  --text-caption--line-height: 1.5;
+  --text-caption--font-weight: 400;
+
+  --text-label: 0.75rem; /* 12 px, технічні мітки моноширинним; капс додає uppercase */
+  --text-label--line-height: 1.5;
+  --text-label--letter-spacing: 0.06em;
+  --text-label--font-weight: 400;
+
+  /* ---------- Радіуси ---------- */
+  --radius-*: initial;
+  --radius-control: 0.375rem; /* 6 px: кнопки, поля, chips, мітки, фото */
+  --radius-card: 0.75rem; /* 12 px: картки */
+
+  /* ---------- Тіні: у системі їх немає ---------- */
+  --shadow-*: initial;
+  --drop-shadow-*: initial;
+
+  /* ---------- Брейкпоінти (375 px — база без префікса) ---------- */
+  --breakpoint-*: initial;
+  --breakpoint-md: 48rem; /* 768 px */
+  --breakpoint-lg: 64rem; /* 1024 px */
+  --breakpoint-xl: 80rem; /* 1280 px, тут живе макет 1440 */
+
+  /* ---------- Пропорції картинок ---------- */
+  --aspect-portrait: 1 / 1;
+  --aspect-cover: 4 / 3;
+
+  /* ---------- Лише для сторінок і секцій, не для компонентів ---------- */
+  --container-page: 82rem; /* 1312 px = 1440 − 2 × 64 (max-w-page) */
+  --container-headline: 9.524em; /* ширина h1 у його ж кеглі (max-w-headline) */
+  --container-reading: 22em; /* ширина ліда (max-w-reading); від 1024 px нижче */
+  --container-portrait: 11.875rem; /* 190 px, фото першого екрана (w-portrait) */
+  --container-globe: 49.5%; /* глобус: частка ширини фото (w-globe) */
+  --spacing-gutter: clamp(1.25rem, 4.444vw, 4rem); /* бокові поля, 20–64 px (px-gutter) */
+  --spacing-section: 4rem; /* між секціями (py-section); від 768 px нижче */
+
+  /* ---------- Шрифти (підключені у fonts.ts, окремі файли тримають лише «→») ---------- */
   --font-sans:
     var(--font-space-grotesk-arrow), var(--font-space-grotesk), system-ui,
     sans-serif;
   --font-mono:
     var(--font-jetbrains-mono-arrow), var(--font-jetbrains-mono), ui-monospace,
     monospace;
-}
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+  /* ---------- Анімація (вимикай через motion-reduce:animate-none) ---------- */
+  --animate-caret: caret 1.1s steps(1) infinite;
+  --animate-globe: globe 60s linear infinite;
 
-body,
-h1,
-p,
-figure {
-  margin: 0;
-}
-
-html {
-  color-scheme: dark;
-  scroll-behavior: smooth;
-}
-
-body {
-  background: var(--void);
-  color: var(--chalk);
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-:focus-visible {
-  outline: 2px solid var(--bandana-light);
-  outline-offset: 4px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  @keyframes caret {
+    50% {
+      opacity: 0;
+    }
   }
+
+  @keyframes globe {
+    to {
+      rotate: 378deg;
+    }
+  }
+}
+
+/* Від 768 px перший екран стає двоколонковим і масштабується за шириною та висотою вікна */
+@media (width >= 48rem) {
+  :root {
+    --text-display: min(5.25rem, 5.833vw, max(3.75rem, 9.333svh));
+    --text-display--line-height: 1;
+    --container-portrait: min(25rem, 27.778vw, max(18rem, 44.444svh));
+    --spacing-section: 6rem;
+  }
+}
+
+@media (width >= 64rem) {
+  :root {
+    --container-reading: 26em;
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/*
+ * Креслярська сітка фону: 4 колонки на телефоні, 12 колонок макета 1440 від 768 px.
+ * Ті самі змінні ставлять хрестики на перетини ліній.
+ */
+@utility blueprint-grid {
+  --grid-start: 0px;
+  --grid-col: 25vw;
+  background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-line) 55%, transparent) 1px,
+      transparent 1px
+    )
+    calc(var(--grid-start) - 1px) 0 / var(--grid-col) 100%;
+
+  @media (width >= 48rem) {
+    --grid-start: max(0px, 50vw - 45rem);
+    --grid-col: min(7.5rem, 100vw / 12);
+  }
+}
+
+/* Хрестик на лінії сітки: crosshair-8 стоїть на восьмій. Батько має бути relative на всю ширину. */
+@utility crosshair-* {
+  --cross-col: --value(integer);
+  position: absolute;
+  left: calc(var(--grid-start) + var(--cross-col) * var(--grid-col));
+  width: 9px;
+  height: 9px;
+  translate: -4px -5px;
+  background:
+    linear-gradient(var(--color-ink-muted) 0 0) center / 1px 100% no-repeat,
+    linear-gradient(var(--color-ink-muted) 0 0) center / 100% 1px no-repeat;
+}
+
+/*
+ * Тимчасово: старі назви змінних для hero.module.css.
+ * Зникнуть, коли перший екран перейде на класи Tailwind.
+ */
+:root {
+  --void: var(--color-canvas);
+  --panel: var(--color-surface);
+  --photo-panel: #24272e;
+  --bandana: var(--color-accent-fill);
+  --bandana-light: var(--color-accent);
+  --selection: var(--color-frame);
+  --chalk: var(--color-ink);
+  --steel: var(--color-ink-muted);
+  --line: var(--color-line);
+  --line-soft: color-mix(in srgb, var(--color-line) 55%, transparent);
+  --button-border: #3a3d44;
 }
