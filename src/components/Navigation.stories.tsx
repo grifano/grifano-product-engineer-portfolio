@@ -16,6 +16,15 @@ const meta = {
   title: "Components/Navigation",
   component: Navigation as React.ComponentType<StoryArgs>,
   tags: ["autodocs"],
+  // Місце меню задає шапка сторінки, а не сам компонент: показуємо його в шапці, справа, як на сайті.
+  decorators: [
+    (Story) => (
+      <header className="flex items-center justify-between border-b border-line pb-4">
+        <span className="font-mono text-button">serhii.orlenko</span>
+        <Story />
+      </header>
+    ),
+  ],
   parameters: {
     docs: {
       story: { inline: false, height: "28rem" },
@@ -53,6 +62,7 @@ _Меню сайту. На широкому екрані пункти стоят
 ## Коли використовувати
 
 - Одна в шапці сайту, до п'яти-шести пунктів.
+- Місце в шапці задає сторінка: постав меню в \`flex justify-between\` поруч із лого, і воно стане справа.
 - Для дії на сторінці бери \`Button\`.
 
 ## Як брати в код
