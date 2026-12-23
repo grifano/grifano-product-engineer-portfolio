@@ -88,7 +88,8 @@
   --container-portrait: 11.875rem; /* 190 px, фото першого екрана (w-portrait) */
   --container-globe: 49.5%; /* глобус: частка ширини фото (w-globe) */
   --spacing-gutter: clamp(1.25rem, 4.444vw, 4rem); /* бокові поля, 20–64 px (px-gutter) */
-  --spacing-section: 4rem; /* між секціями (py-section); від 768 px нижче */
+  --spacing-section: 4rem; /* між секціями (pt-section); від 768 px нижче */
+  --spacing-header: 4.5rem; /* висота шапки (h-header); від 768 px нижче */
 
   /* ---------- Шрифти (підключені у fonts.ts, окремі файли тримають лише «→») ---------- */
   --font-sans:
@@ -123,6 +124,7 @@
     --text-display--line-height: 1;
     --container-portrait: min(25rem, 27.778vw, max(18rem, 44.444svh));
     --spacing-section: 6rem;
+    --spacing-header: 6rem;
   }
 }
 
@@ -163,6 +165,11 @@
     --grid-start: max(0px, 50vw - 45rem);
     --grid-col: min(7.5rem, 100vw / 12);
   }
+}
+
+/* Перший екран разом із шапкою займає рівно вікно. */
+@utility min-h-hero {
+  min-height: calc(100svh - var(--spacing-header));
 }
 
 /* Хрестик на лінії сітки: crosshair-8 стоїть на восьмій. Батько має бути relative на всю ширину. */

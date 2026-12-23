@@ -4,49 +4,19 @@ import globe from "@/assets/wireframe-globe.svg";
 import globeMobile from "@/assets/wireframe-globe-mobile.svg";
 import { Button } from "@/components/Button";
 import { Chip } from "@/components/Chip";
-import { MenuIcon } from "@/components/MenuIcon";
 import { RoleLine } from "@/components/RoleLine";
-
-/** Set to the PDF path (e.g. "/serhii-orlenko-cv.pdf") once the CV is ready. */
-const CV_HREF: string | undefined = undefined;
 
 const container = "mx-auto flex w-full max-w-page";
 const handle = "absolute size-2 border border-frame bg-ink";
 
 export function Hero() {
   return (
-    <div className="blueprint-grid flex min-h-svh flex-col overflow-hidden">
-      <header className="relative border-b border-line px-gutter py-3 md:py-6">
-        <div className={`${container} items-center justify-between`}>
-          <span className="font-mono text-button md:w-3/8">serhii.orlenko</span>
-          <Chip dot className="hidden md:block">
-            Now building: TachoBook
-          </Chip>
-          {/* The fullscreen menu has no design yet, so the button is inactive. */}
-          <div className="-mr-4 md:ml-auto">
-            <Button
-              variant="quiet"
-              disabled
-              disabledReason="The menu is not ready yet."
-              hideReason
-              className="font-mono uppercase"
-            >
-              Menu
-              <MenuIcon />
-            </Button>
-          </div>
-        </div>
-        <span
-          className="top-full hidden crosshair-1 md:block"
-          aria-hidden="true"
-        />
-        <span
-          className="top-full hidden crosshair-8 md:block"
-          aria-hidden="true"
-        />
-      </header>
-
-      <main className="flex flex-1 items-center px-gutter py-6 md:py-8">
+    <section
+      id="hero"
+      aria-labelledby="hero-title"
+      className="blueprint-grid flex min-h-hero flex-col overflow-hidden"
+    >
+      <div className="flex flex-1 items-center px-gutter py-6 md:py-8">
         <div
           className={`${container} flex-col gap-4 md:flex-row md:justify-between md:gap-8`}
         >
@@ -57,7 +27,7 @@ export function Hero() {
               </Chip>
               <RoleLine />
             </div>
-            <h1 className="max-w-headline text-display">
+            <h1 id="hero-title" className="max-w-headline text-display">
               I help product teams test ideas with{" "}
               <em className="text-accent not-italic">real users</em> before
               months of building.
@@ -67,19 +37,11 @@ export function Hero() {
               prototypes fast.
             </p>
             <div className="mt-2 flex flex-col gap-3 md:flex-row md:items-start">
-              <Button href="#work" size="lg">
-                View work <span aria-hidden="true">→</span>
+              <Button href="#contact" size="lg">
+                Talk about your team <span aria-hidden="true">→</span>
               </Button>
-              <Button
-                variant="secondary"
-                size="lg"
-                href={CV_HREF ?? "#"}
-                download={CV_HREF ? true : undefined}
-                disabled={!CV_HREF}
-                disabledReason="CV is being updated."
-                className="w-full md:w-auto"
-              >
-                Download CV <span aria-hidden="true">↓</span>
+              <Button href="#work" variant="secondary" size="lg">
+                View work
               </Button>
             </div>
           </div>
@@ -128,13 +90,13 @@ export function Hero() {
             </p>
           </figure>
         </div>
-      </main>
+      </div>
 
       <div className="relative hidden border-t border-line px-gutter py-8 font-mono text-label whitespace-pre text-ink-muted uppercase md:block">
         <div className={container}>
           <span className="w-3/11">{"01  Mobile + web"}</span>
           <span className="w-3/11">{"02  Figma → prototype"}</span>
-          <span>{"03  Tested with real users"}</span>
+          <span>{"03  Built with AI"}</span>
           <span className="ml-auto" aria-hidden="true">
             Scroll ↓
           </span>
@@ -142,6 +104,6 @@ export function Hero() {
         <span className="top-0 crosshair-1" aria-hidden="true" />
         <span className="top-0 crosshair-11" aria-hidden="true" />
       </div>
-    </div>
+    </section>
   );
 }
