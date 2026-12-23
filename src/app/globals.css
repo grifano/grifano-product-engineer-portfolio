@@ -99,6 +99,7 @@
     monospace;
 
   /* ---------- Анімація (вимикай через motion-reduce:animate-none) ---------- */
+  --ease-panel: cubic-bezier(0.7, 0, 0.2, 1); /* панель меню: м'який старт і зупинка */
   --animate-caret: caret 1.1s steps(1) infinite;
   --animate-globe: globe 60s linear infinite;
 

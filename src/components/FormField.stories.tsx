@@ -1,0 +1,117 @@
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { FormField } from "./FormField";
+
+// Перемикач hasError є лише в історії: у коді помилку вмикає непорожній error.
+interface StoryArgs {
+  label: string;
+  hint: string;
+  placeholder: string;
+  defaultValue: string;
+  multiline: boolean;
+  hasError: boolean;
+  error: string;
+  disabled: boolean;
+  disabledReason: string;
+}
+
+const meta = {
+  title: "Components/FormField",
+  component: FormField as React.ComponentType<StoryArgs>,
+  tags: ["autodocs"],
+  parameters: {
+    docs: {
+      description: {
+        component: `
+_Поле форми з підписом: однорядкове або багаторядкове. Підпис завжди над полем, помилка під ним, і показана вона не лише кольором, а й іконкою та текстом._
+
+## Параметри
+
+| Параметр | Значення | За замовчуванням |
+| --- | --- | --- |
+| \`label\` | підпис над полем | обов'язковий |
+| \`hint\` | підказка під підписом: формат або обмеження | немає |
+| \`error\` | текст помилки; порожній — помилки немає | немає |
+| \`multiline\` | \`true\` — багаторядкове поле \`<textarea>\` | \`false\` |
+| \`disabled\` | \`true\`, \`false\` | \`false\` |
+| \`disabledReason\` | пояснення, чому поле недоступне | немає |
+| \`name\`, \`type\`, \`defaultValue\`, \`maxLength\` та інші атрибути | як у звичайного поля | \`type="text"\` |
+
+## Варіанти й стани
+
+- Default: межа \`ink-muted\`, текст \`ink\`, підказка всередині \`ink-muted\`.
+- Hover: заливка \`surface\`, межа \`ink\` (з помилкою лишається \`danger\`).
+- Focus: контур \`accent\` з відступом.
+- Заповнене: значення кольором \`ink\`.
+- Помилка: межа \`danger\`, під полем іконка й текст \`danger\`, на полі \`aria-invalid\` і \`aria-describedby\`.
+- Disabled: \`aria-disabled\` і \`readOnly\`, тож поле лишається у фокусі, але не змінюється. Заливка \`surface\`, межа \`line\`, текст \`ink-muted\`, під полем \`disabledReason\`. Значення такого поля форма все одно надсилає.
+
+## Токени
+
+- Кольори: \`canvas\`, \`surface\`, \`line\`, \`ink\`, \`ink-muted\`, \`accent\`, \`danger\`.
+- Текст: \`text-button\` (підпис), \`text-body\` (значення), \`text-caption\` (підказка, помилка, пояснення).
+- Радіус: \`rounded-control\`.
+- Відступи: \`px-4 py-3\`, \`gap-2\`.
+
+## Коли використовувати
+
+- Для ім'я, email, повідомлення та іншого тексту.
+- Підпис не заміняй підказкою всередині поля: вона зникає, коли людина пише.
+- У помилці пиши, що саме зробити: «Enter an email like name@company.com».
+- Для вибору зі списку, прапорців і файлів компонент не підходить.
+
+## Як брати в код
+
+\`\`\`tsx
+import { FormField } from "@/components/FormField";
+
+<FormField label="Email" name="email" type="email" autoComplete="email" />
+<FormField label="Message" name="message" multiline maxLength={1000} hint="Up to 1000 characters." />
+<FormField label="Email" name="email" error="Enter an email like name@company.com" />
+\`\`\`
+`,
+      },
+    },
+  },
+  argTypes: {
+    label: { control: "text", description: "Підпис над полем" },
+    hint: { control: "text", description: "Підказка під підписом" },
+    placeholder: { control: "text", description: "Підказка в порожньому полі" },
+    defaultValue: {
+      control: "text",
+      description: "Значення: порожнє або заповнене поле",
+    },
+    multiline: { control: "boolean", type: "boolean", description: "Багаторядкове поле" },
+    hasError: {
+      control: "boolean",
+      description: "Показати помилку (лише в історії; у коді передай error)",
+    },
+    error: { control: "text", description: "Текст помилки" },
+    disabled: { control: "boolean", type: "boolean", description: "Вимкнене поле" },
+    disabledReason: { control: "text", description: "Чому поле недоступне" },
+  },
+  args: {
+    label: "Email",
+    hint: "",
+    placeholder: "name@company.com",
+    defaultValue: "",
+    multiline: false,
+    hasError: false,
+    error: "Enter an email like name@company.com",
+    disabled: false,
+    disabledReason: "The form is being sent.",
+  },
+  // key перемальовує поле, коли в Controls змінюється defaultValue.
+  render: ({ hasError, error, multiline, ...args }) => (
+    <FormField
+      key={args.defaultValue}
+      {...args}
+      multiline={multiline as true}
+      error={hasError ? error : undefined}
+    />
+  ),
+} satisfies Meta<StoryArgs>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Playground: Story = {};

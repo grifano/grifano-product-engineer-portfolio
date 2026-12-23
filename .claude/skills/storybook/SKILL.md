@@ -22,6 +22,7 @@ Storybook показує токени й компоненти дизайн-си�
 - Межа поля форми й кнопки без заливки: `ink-muted` (контраст не менше 3:1), не `line`.
 - Радіуси (`--radius-*`): `rounded-control` (кнопки, поля, chips, мітки, фото), `rounded-card` (картки).
 - Розміри тексту (`--text-*`): `text-display` (h1), `text-heading` (h2, пункти відкритого меню), `text-title` (назва в картці), `text-lead` (лід), `text-body` (основний текст), `text-button` (кнопка, пункт меню, підпис поля, лого), `text-caption` (підказка, помилка, пояснення), `text-label` (технічні мітки, разом із `font-mono uppercase`). Висота рядка, трекінг і жирність задані парами в `@theme`, окремо їх не задають.
+- Рух: `ease-panel` (крива руху панелі меню).
 - Пропорції картинок (`--aspect-*`): `aspect-portrait`, `aspect-cover`.
 - Шрифти: `font-sans` (Space Grotesk) і `font-mono` (JetBrains Mono), підключені в `src/app/fonts.ts` через `next/font`. Обидва з підмножиною `latin`; гліф «→» лежить окремими файлами в `src/app/fonts/`, бо Google його не віддає.
 - Токени розкладки, лише для сторінок і секцій, не для компонентів: `max-w-page`, `max-w-headline`, `max-w-reading`, `w-portrait`, `w-globe`, `px-gutter`, `py-section`.
