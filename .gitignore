@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# storybook (built by `npm run build`, published at /storybook/)
+/public/storybook
+*storybook.log

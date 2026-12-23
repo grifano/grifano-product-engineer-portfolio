@@ -4,11 +4,11 @@
 
 ## Проєкт і стек
 
-Сайт-портфоліо для вакансій Product Design Engineer у продуктових командах. Тексти сайту англійською, коментарі до системи українською.
+Сайт-портфоліо для вакансій Product Design Engineer у продуктових командах. Тексти сайту англійською, коментарі в коді й документація в Storybook українською.
 
 - Next.js (App Router), React, TypeScript, Tailwind CSS v4 (плагін `@tailwindcss/turbopack` у `next.config.ts`).
-- Сторінки й стилі: `src/app`. Токени: блок `@theme` у `src/app/globals.css`. Шрифти: `src/app/fonts.ts`. Компоненти: `src/components`.
-- Скрипти: `npm run dev -- --port 3100` (розробка), `npm run lint`, `npm run build`.
+- Сторінки й стилі: `src/app`. Токени: блок `@theme` у `src/app/globals.css`. Шрифти: `src/app/fonts.ts`. Компоненти: `src/components`. Картинки: `src/assets`.
+- Скрипти: `npm run dev -- --port 3100` (розробка), `npm run lint`, `npm run storybook` (порт 6006), `npm run build` (Storybook у `public/storybook`, потім сайт).
 - Візуал: Figma «PDE Design», концепт B2 (макет 1440 — 20:8, макет 393 — 20:69, UI kit — 20:112). Значення в коді беремо з `@theme`.
 
 ## Робота з Git
@@ -57,6 +57,17 @@
 - `aspect-portrait` — портрет. `aspect-cover` — обкладинка роботи.
 - Тіней у системі немає.
 
+## Компоненти
+
+Лежать у `src/components`, поруч `<Компонент>.stories.tsx`. Параметри, стани й приклади — у Storybook.
+
+- **Button** — дія або перехід (з `href` стає посиланням). `variant`: `primary`, `secondary`, `quiet`; `size`: `md`, `lg`; `disabled` з `disabledReason`, `hideReason` лишає пояснення тільки скрінрідеру.
+- **FormField** — поле з підписом: `label`, `hint`, `error`, `multiline`, `disabled` з `disabledReason`.
+- **WorkCard** — картка кейсу, вся картка — одне посилання: `title`, `description`, `image`, `href`, `disabled` з `disabledReason`.
+- **Navigation** — меню: `items`, `activeHref`. До 1024 px згортається в кнопку «Menu».
+- **Chip** — неінтерактивна позначка, `dot` додає крапку «зараз».
+- Допоміжний без історії: `MenuIcon` (значок меню).
+
 ## Правила
 
 - Кольори, розміри тексту, радіуси й пропорції лише з `@theme`. Нових кольорів не додавай.
@@ -67,8 +78,10 @@
 - Вимкнене робимо через `aria-disabled` з поясненням в `aria-describedby`, а не атрибутом `disabled`.
 - Анімації вимикаються при `prefers-reduced-motion` (`motion-reduce:`).
 - Перший екран (`src/components/hero`) ще на CSS Modules зі старими назвами змінних. Новий код так не пиши.
-- Змінив токен — у тому ж кроці онови цей файл і розділ «Токени системи» у скілі `storybook`.
+- Картинки лежать у `src/assets` і імпортуються, не з `public`.
+- Змінив компонент або токен — у тому ж кроці онови історію, docs, цей файл і розділ «Токени системи» у скілі `storybook`.
 
 ## Посилання
 
 - План сайту: `docs/site-plan.md`
+- Storybook: `npm run storybook` (http://localhost:6006), на сайті за адресою `/storybook/`

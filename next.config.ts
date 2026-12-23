@@ -12,6 +12,17 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  // Storybook is built into public/storybook. Next.js does not serve a folder's
+  // index.html, so /storybook and /storybook/ lead to the file itself.
+  async redirects() {
+    return [
+      {
+        source: "/storybook",
+        destination: "/storybook/index.html",
+        permanent: false,
+      },
+    ];
+  },
 };
 
 export default nextConfig;
