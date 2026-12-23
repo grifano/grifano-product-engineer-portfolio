@@ -3,7 +3,7 @@ import { useId, type ComponentPropsWithoutRef } from "react";
 interface FormFieldBaseProps {
   /** Підпис поля. Завжди стоїть над полем і прив'язаний до нього (`<label for>`). */
   label: string;
-  /** Підказка під підписом: формат або обмеження (наприклад, до 1000 символів). */
+  /** Підказка під полем: формат або обмеження. Поки є помилка, замість неї стоїть текст помилки. */
   hint?: string;
   /**
    * Текст помилки. Непорожній рядок вмикає стан помилки: межа `danger`, під полем
@@ -45,7 +45,7 @@ const borders = {
   error: "border-danger",
 };
 
-/** Поле форми: підпис над полем, підказка, поле й місце для помилки під ним. */
+/** Поле форми: підпис над полем, під полем підказка або помилка. */
 export function FormField({
   label,
   hint,
@@ -65,6 +65,7 @@ export function FormField({
   const errorId = `${fieldId}-error`;
   const reasonId = `${fieldId}-reason`;
   const showError = Boolean(error) && !disabled;
+  const showHint = Boolean(hint) && !showError;
   const showReason = disabled && Boolean(disabledReason);
 
   const shared = {
@@ -75,7 +76,7 @@ export function FormField({
     "aria-describedby":
       [
         describedBy,
-        hint && hintId,
+        showHint && hintId,
         showError && errorId,
         showReason && reasonId,
       ]
@@ -92,11 +93,6 @@ export function FormField({
       >
         {label}
       </label>
-      {hint && (
-        <p id={hintId} className="text-caption text-ink-muted">
-          {hint}
-        </p>
-      )}
       {multiline ? (
         <textarea
           rows={5}
@@ -109,6 +105,11 @@ export function FormField({
           {...(rest as ComponentPropsWithoutRef<"input">)}
           {...shared}
         />
+      )}
+      {showHint && (
+        <p id={hintId} className="text-caption text-ink-muted">
+          {hint}
+        </p>
       )}
       {showError && (
         <p id={errorId} className="flex gap-2 text-caption text-danger">

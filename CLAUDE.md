@@ -62,11 +62,11 @@
 Лежать у `src/components`, поруч `<Компонент>.stories.tsx`. Параметри, стани й приклади — у Storybook.
 
 - **Button** — дія або перехід (з `href` стає посиланням). `variant`: `primary`, `secondary`, `quiet`; `size`: `md`, `lg`; `disabled` з `disabledReason`, `hideReason` лишає пояснення тільки скрінрідеру.
-- **FormField** — поле з підписом: `label`, `hint`, `error`, `multiline`, `id` (для посилань зі зведення помилок), `autoComplete`, `disabled` з `disabledReason`. Перед `error` сам додає прихований префікс «Error:» для скрінрідера, у текст помилки його не пиши.
+- **FormField** — поле з підписом: `label`, `hint` (під полем, зникає під час помилки), `error`, `multiline`, `id` (для посилань зі зведення помилок), `autoComplete`, `disabled` з `disabledReason`. Перед `error` сам додає прихований префікс «Error:» для скрінрідера, у текст помилки його не пиши.
 - **WorkCard** — картка кейсу, вся картка — одне посилання: `title`, `description`, `image`, `href`, `disabled` з `disabledReason`.
 - **Navigation** — меню: `items`, `activeHref`. До 1024 px згортається в кнопку «Menu», панель виїжджає справа.
 - **Chip** — неінтерактивна позначка, `dot` додає крапку «зараз».
-- Допоміжні без історії: `MenuIcon` (значок меню), `RoleLine` (рядок ролі, що друкується, лише перший екран).
+- Допоміжні без історії: `ExternalIcon` (стрілка «↗» зовнішнього посилання), `MenuIcon` (значок меню), `RoleLine` (рядок ролі, що друкується, лише перший екран).
 
 ## Правила
 
