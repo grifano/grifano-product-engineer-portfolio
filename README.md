@@ -16,3 +16,4 @@ Then open http://localhost:3100.
 - `src/app`: layout, page and design tokens (`globals.css`)
 - `src/components/hero`: first screen
 - `public/hero`: assets exported from Figma
+- `docs/site-plan.md`: site plan (in Ukrainian)
