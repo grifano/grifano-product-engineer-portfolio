@@ -4,14 +4,17 @@ import {
   useActionState,
   useEffect,
   useRef,
+  useState,
   type FormEvent,
   type MouseEvent,
 } from "react";
 import { Button } from "@/components/Button";
 import { FormField } from "@/components/FormField";
 import {
+  countMessage,
   FIELDS,
   findErrors,
+  MESSAGE_LIMIT,
   TRAP_FIELD,
   type ContactField,
   type ContactState,
@@ -44,6 +47,7 @@ export function ContactForm() {
   const [state, formAction, pending] = useActionState(submit, {
     status: "idle",
   });
+  const [count, setCount] = useState(0);
   const sending = useRef(false);
   const summary = useRef<HTMLDivElement>(null);
   const result = useRef<HTMLDivElement>(null);
@@ -132,6 +136,8 @@ export function ContactForm() {
               label="Your message"
               multiline
               hint="Up to 1000 characters"
+              counter={{ count, limit: MESSAGE_LIMIT }}
+              onChange={(event) => setCount(countMessage(event.target.value))}
             />
 
             <div aria-hidden="true" className="sr-only">

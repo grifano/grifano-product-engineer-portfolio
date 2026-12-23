@@ -36,6 +36,11 @@ export function trimValues(values: ContactValues): ContactValues {
   };
 }
 
+/** Скільки символів рахуємо в повідомленні: без пробілів на початку й у кінці. */
+export function countMessage(message: string) {
+  return message.replace(/\r\n?/g, "\n").trim().length;
+}
+
 /** Помилки за полями. Порожній об'єкт: усе гаразд. */
 export function validate(values: ContactValues): ContactErrors {
   const { name, email, message } = trimValues(values);
@@ -48,7 +53,7 @@ export function validate(values: ContactValues): ContactErrors {
     errors.email = "Enter your email in the format name@example.com";
 
   if (!message) errors.message = "Enter your message";
-  else if (message.length > MESSAGE_LIMIT)
+  else if (countMessage(message) > MESSAGE_LIMIT)
     errors.message = "Your message must be 1000 characters or fewer";
 
   return errors;
