@@ -177,21 +177,3 @@
     linear-gradient(var(--color-ink-muted) 0 0) center / 1px 100% no-repeat,
     linear-gradient(var(--color-ink-muted) 0 0) center / 100% 1px no-repeat;
 }
-
-/*
- * Тимчасово: старі назви змінних для hero.module.css.
- * Зникнуть, коли перший екран перейде на класи Tailwind.
- */
-:root {
-  --void: var(--color-canvas);
-  --panel: var(--color-surface);
-  --photo-panel: #24272e;
-  --bandana: var(--color-accent-fill);
-  --bandana-light: var(--color-accent);
-  --selection: var(--color-frame);
-  --chalk: var(--color-ink);
-  --steel: var(--color-ink-muted);
-  --line: var(--color-line);
-  --line-soft: color-mix(in srgb, var(--color-line) 55%, transparent);
-  --button-border: #3a3d44;
-}
