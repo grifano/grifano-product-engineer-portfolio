@@ -29,7 +29,7 @@ export interface NavigationProps {
 
 // Рух панелі. Клас ставимо лише на час відкриття й закриття, щоб панель не майнула
 // екраном, коли вікно звужується з ряду до кнопки.
-const motion = "max-lg:duration-500 max-lg:ease-panel motion-reduce:transition-none";
+const motion = "motion-safe:max-lg:duration-500 motion-safe:max-lg:ease-panel";
 
 const itemBase =
   "block rounded-control px-4 py-3 text-heading lg:text-button " +
@@ -121,14 +121,14 @@ export function Navigation({
         }}
         className={
           "max-lg:fixed max-lg:inset-0 max-lg:z-40 max-lg:overflow-hidden lg:contents " +
-          `${open ? "" : "max-lg:invisible"} ${moving ? "max-lg:transition-all " + motion : ""}`
+          `${open ? "" : "max-lg:invisible"} ${moving ? "motion-safe:max-lg:transition-all " + motion : ""}`
         }
       >
         <ul
           id={listId}
           className={
             "flex gap-2 max-lg:h-full max-lg:flex-col max-lg:justify-center-safe max-lg:overflow-y-auto max-lg:bg-canvas max-lg:p-4 " +
-            `${open ? "" : "max-lg:translate-x-full"} ${moving ? "max-lg:transition-transform " + motion : ""}`
+            `${open ? "" : "max-lg:translate-x-full"} ${moving ? "motion-safe:max-lg:transition-transform " + motion : ""}`
           }
         >
           {items.map((item, index) => {
