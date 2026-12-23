@@ -36,8 +36,11 @@ function goToField(event: MouseEvent, field: ContactField) {
     ?.scrollIntoView({ block: "nearest" });
 }
 
-/** Форма заявки: поля, помилки після надсилання, пастка для ботів і повідомлення про успіх. */
-export function ContactForm({ className = "" }: { className?: string }) {
+/**
+ * Форма заявки: поля, помилки після надсилання, пастка для ботів і повідомлення про успіх.
+ * Стоїть у сітці секції Contact: від 1024 px форма праворуч, зведення помилок ліворуч під контактами.
+ */
+export function ContactForm() {
   const [state, formAction, pending] = useActionState(submit, {
     status: "idle",
   });
@@ -69,86 +72,90 @@ export function ContactForm({ className = "" }: { className?: string }) {
   });
 
   return (
-    <div className={className}>
-      <div
-        ref={result}
-        role="status"
-        tabIndex={-1}
-        className="rounded-control text-lead outline-accent focus-visible:outline-2 focus-visible:outline-offset-4"
-      >
-        {state.status === "success" &&
-          "Thank you, I got your message. I'll reply to your email within 24 hours."}
-      </div>
-
-      {state.status !== "success" && (
-        <form
-          action={formAction}
-          onSubmit={handleSubmit}
-          noValidate
-          className="flex flex-col gap-6"
+    <>
+      {state.status === "invalid" && (
+        <div
+          ref={summary}
+          role="group"
+          aria-labelledby="contact-errors"
+          tabIndex={-1}
+          className="mt-8 flex flex-col gap-2 rounded-control text-body italic outline-accent focus-visible:outline-2 focus-visible:outline-offset-4 md:max-w-xl lg:col-start-1 lg:row-start-4 lg:self-start"
         >
-          {state.status === "invalid" && (
-            <div
-              ref={summary}
-              role="group"
-              aria-labelledby="contact-errors"
-              tabIndex={-1}
-              className="flex flex-col gap-3 rounded-control border border-danger p-4 outline-accent focus-visible:outline-2 focus-visible:outline-offset-4"
-            >
-              <h3 id="contact-errors" className="text-title">
-                Fix these fields to send your message
-              </h3>
-              <ul className="flex flex-col gap-2">
-                {FIELDS.filter((name) => errors[name]).map((name) => (
-                  <li key={name}>
-                    <a
-                      href={`#${fieldId(name)}`}
-                      onClick={(event) => goToField(event, name)}
-                      className="rounded-control text-body text-danger underline outline-accent transition-colors duration-200 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 motion-reduce:transition-none"
-                    >
-                      {errors[name]}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-
-          <FormField {...field("name")} label="Your name" autoComplete="name" />
-          <FormField
-            {...field("email")}
-            label="Your email"
-            type="email"
-            autoComplete="email"
-          />
-          <FormField
-            {...field("message")}
-            label="Your message"
-            multiline
-            hint="Up to 1000 characters"
-          />
-
-          <div aria-hidden="true" className="sr-only">
-            <label htmlFor="contact-form-check">Leave this field empty</label>
-            <input
-              id="contact-form-check"
-              name={TRAP_FIELD}
-              type="text"
-              tabIndex={-1}
-              autoComplete="off"
-            />
-          </div>
-
-          <div className="flex flex-col gap-3 md:items-start">
-            <Button type="submit" size="lg" disabled={pending}>
-              {pending ? "Sending…" : "Send message"}
-            </Button>
-            <p className="text-caption text-ink-muted">
-              I reply within 24 hours. I only use your details to answer you.
-            </p>
-          </div>
-        </form>
+          <h3 id="contact-errors">Fix these fields to send your message</h3>
+          <ul className="flex flex-wrap gap-x-6 gap-y-2">
+            {FIELDS.filter((name) => errors[name]).map((name) => (
+              <li key={name}>
+                <a
+                  href={`#${fieldId(name)}`}
+                  onClick={(event) => goToField(event, name)}
+                  className="rounded-control text-danger underline outline-accent transition-colors duration-200 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 motion-reduce:transition-none"
+                >
+                  {errors[name]}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
-    </div>
+
+      <div className="mt-8 md:max-w-xl lg:col-start-2 lg:row-span-4 lg:row-start-1 lg:mt-0 lg:w-full lg:justify-self-end">
+        <div
+          ref={result}
+          role="status"
+          tabIndex={-1}
+          className="rounded-control text-lead outline-accent focus-visible:outline-2 focus-visible:outline-offset-4"
+        >
+          {state.status === "success" &&
+            "Thank you, I got your message. I'll reply to your email within 24 hours."}
+        </div>
+
+        {state.status !== "success" && (
+          <form
+            action={formAction}
+            onSubmit={handleSubmit}
+            noValidate
+            className="flex flex-col gap-6"
+          >
+            <FormField
+              {...field("name")}
+              label="Your name"
+              autoComplete="name"
+            />
+            <FormField
+              {...field("email")}
+              label="Your email"
+              type="email"
+              autoComplete="email"
+            />
+            <FormField
+              {...field("message")}
+              label="Your message"
+              multiline
+              hint="Up to 1000 characters"
+            />
+
+            <div aria-hidden="true" className="sr-only">
+              <label htmlFor="contact-form-check">Leave this field empty</label>
+              <input
+                id="contact-form-check"
+                name={TRAP_FIELD}
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+              />
+            </div>
+
+            <div className="flex flex-col gap-3 md:items-start">
+              <Button type="submit" size="lg" disabled={pending}>
+                {pending ? "Sending…" : "Send message"}
+              </Button>
+              <p className="text-caption text-ink-muted">
+                I reply within 24 hours. I only use your details to answer you.
+              </p>
+            </div>
+          </form>
+        )}
+      </div>
+    </>
   );
 }

@@ -10,7 +10,7 @@ export function Contact() {
         Tell me about your product and who you&apos;re looking for. A few
         sentences are enough.
       </p>
-      <ContactForm className="mt-8 md:max-w-xl lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:mt-0 lg:w-full lg:justify-self-end" />
+      <ContactForm />
       {/* -ml-4: текст посилання стоїть на одній лінії із заголовком */}
       <div className="mt-6 -ml-4 lg:col-start-1 lg:row-start-3">
         <Button href="https://www.linkedin.com/in/sorlenko" variant="quiet">
