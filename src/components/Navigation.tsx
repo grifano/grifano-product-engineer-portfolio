@@ -42,8 +42,9 @@ const itemBase =
   "transition-colors duration-200 motion-reduce:transition-none ";
 const itemDefault =
   "text-ink hover:bg-ink/10 lg:text-ink-muted lg:hover:text-ink";
-const itemActive =
-  "text-ink underline decoration-accent underline-offset-8 hover:bg-ink/10";
+const itemActive = "text-ink hover:bg-ink/10";
+// Підкреслення стоїть на тексті, а не на посиланні: інакше воно потрапляє і під стрілку.
+const labelActive = "underline decoration-accent underline-offset-8";
 const itemDisabled =
   "cursor-not-allowed text-ink-muted line-through decoration-ink-muted";
 
@@ -193,7 +194,9 @@ export function Navigation({
                   aria-current={active ? "page" : undefined}
                   className={itemBase + (active ? itemActive : itemDefault)}
                 >
-                  {item.label}
+                  <span className={active ? labelActive : undefined}>
+                    {item.label}
+                  </span>
                   <span
                     aria-hidden="true"
                     className="text-title text-ink-muted lg:hidden"
