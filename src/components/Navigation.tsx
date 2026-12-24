@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Button } from "./Button";
 import { MenuIcon } from "./MenuIcon";
 
@@ -23,42 +23,52 @@ export interface NavigationProps {
   activeHref?: string;
   /** Назва навігації для скрінрідера. */
   label?: string;
+  /** Вміст унизу відкритого меню, наприклад контакти. У ряду (від 1024 px) не показується. */
+  footer?: ReactNode;
   /** Клас для зовнішнього `nav`. */
   className?: string;
 }
 
-// Рух панелі. Клас ставимо лише на час відкриття й закриття, щоб панель не майнула
-// екраном, коли вікно звужується з ряду до кнопки.
-const motion = "motion-safe:max-lg:duration-500 motion-safe:max-lg:ease-panel";
+// Рух меню. Клас стоїть, лише поки меню відкрите або закривається: інакше воно
+// майнуло б екраном, коли вікно звужується з ряду до кнопки.
+const motion =
+  "motion-safe:max-lg:transition-all motion-safe:max-lg:duration-400 motion-safe:max-lg:ease-panel motion-reduce:transition-none ";
+// Пункти з'являються один за одним; закривається все разом, без затримок.
+const step = 30;
 
 const itemBase =
-  "block rounded-control px-4 py-3 text-heading lg:text-button " +
+  "flex items-center justify-between gap-4 rounded-control px-4 py-3 text-heading lg:text-button " +
   "outline-accent focus-visible:outline-2 focus-visible:outline-offset-4 " +
   "transition-colors duration-200 motion-reduce:transition-none ";
-const itemDefault = "text-ink-muted hover:bg-surface hover:text-ink";
+const itemDefault =
+  "text-ink hover:bg-ink/10 lg:text-ink-muted lg:hover:text-ink";
 const itemActive =
-  "text-ink underline decoration-accent underline-offset-8 hover:bg-surface";
+  "text-ink underline decoration-accent underline-offset-8 hover:bg-ink/10";
 const itemDisabled =
   "cursor-not-allowed text-ink-muted line-through decoration-ink-muted";
 
 /**
  * Меню сайту. Від 1024 px пункти стоять у ряд, вужче — кнопка «Menu»
- * відкриває їх на весь екран: панель виїжджає справа.
+ * відкриває їх на весь екран: пункти зверху, `footer` унизу.
+ *
+ * Відкрите меню лежить під рештою шапки (`-z-10`), тому шапка має створювати
+ * власний шар: `fixed` або `relative` разом із `z-*`.
  */
 export function Navigation({
   items,
   activeHref,
   label = "Main",
+  footer,
   className,
 }: NavigationProps) {
   const [open, setOpen] = useState(false);
-  const [moving, setMoving] = useState(false);
+  const [closing, setClosing] = useState(false);
   const listId = useId();
   const navRef = useRef<HTMLElement>(null);
 
   function close() {
     setOpen(false);
-    setMoving(true);
+    setClosing(true);
   }
 
   useEffect(() => {
@@ -78,17 +88,30 @@ export function Navigation({
     const wide = window.matchMedia("(width >= 64rem)");
     const handleWide = () => {
       setOpen(false);
-      setMoving(false);
+      setClosing(false);
+    };
+
+    // Натиск поза меню, наприклад на лого в шапці.
+    const handlePointerDown = (event: PointerEvent) => {
+      if (!navRef.current?.contains(event.target as Node)) close();
     };
 
     document.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("pointerdown", handlePointerDown);
     wide.addEventListener("change", handleWide);
     return () => {
       root.style.overflow = previousOverflow;
       document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("pointerdown", handlePointerDown);
       wide.removeEventListener("change", handleWide);
     };
   }, [open]);
+
+  const animated = open || closing ? motion : "";
+  const reveal =
+    animated + (open ? "" : "max-lg:-translate-y-3 max-lg:opacity-0");
+  const delay = (index: number) =>
+    open ? { transitionDelay: `${(index + 1) * step}ms` } : undefined;
 
   return (
     <nav
@@ -106,41 +129,50 @@ export function Navigation({
         aria-expanded={open}
         aria-controls={listId}
         onClick={() => {
-          setOpen(!open);
-          setMoving(true);
+          if (open) {
+            close();
+          } else {
+            setOpen(true);
+            setClosing(false);
+          }
         }}
-        className="relative z-50 font-mono uppercase lg:hidden"
+        className="font-mono uppercase lg:hidden"
       >
         {open ? "Close" : "Menu"}
-        <MenuIcon />
+        <MenuIcon open={open} />
       </Button>
-      {/* Обгортка обрізає панель, поки та за правим краєм: сторінка не отримує прокрутки вбік. */}
       <div
+        id={listId}
+        onClick={(event) => {
+          // Вибір посилання, зокрема у footer, закриває меню.
+          if (open && (event.target as Element).closest("a")) close();
+        }}
         onTransitionEnd={(event) => {
-          if (event.target === event.currentTarget) setMoving(false);
+          if (event.target === event.currentTarget && !open) setClosing(false);
         }}
         className={
-          "max-lg:fixed max-lg:inset-0 max-lg:z-40 max-lg:overflow-hidden lg:contents " +
-          `${open ? "" : "max-lg:invisible"} ${moving ? "motion-safe:max-lg:transition-all " + motion : ""}`
+          "max-lg:fixed max-lg:inset-0 max-lg:-z-10 max-lg:flex max-lg:flex-col max-lg:gap-3 max-lg:overflow-y-auto max-lg:bg-canvas max-lg:px-gutter max-lg:pt-header max-lg:pb-3 lg:contents " +
+          animated +
+          (open ? "" : "max-lg:invisible max-lg:opacity-0")
         }
       >
-        <ul
-          id={listId}
-          className={
-            "flex gap-2 max-lg:h-full max-lg:flex-col max-lg:justify-center-safe max-lg:overflow-y-auto max-lg:bg-canvas max-lg:p-4 " +
-            `${open ? "" : "max-lg:translate-x-full"} ${moving ? "motion-safe:max-lg:transition-transform " + motion : ""}`
-          }
-        >
+        <ul className="flex gap-2 max-lg:-mx-3 max-lg:mt-3 max-lg:flex-col max-lg:gap-0 max-lg:divide-y max-lg:divide-line max-lg:rounded-card max-lg:bg-surface max-lg:p-2">
           {items.map((item, index) => {
             if (item.disabled) {
               const reasonId = `${listId}-reason-${index}`;
               return (
-                <li key={item.href} className="relative">
+                <li
+                  key={item.href}
+                  style={delay(index)}
+                  className={"relative " + reveal}
+                >
                   <span
                     role="link"
                     tabIndex={0}
                     aria-disabled="true"
-                    aria-describedby={item.disabledReason ? reasonId : undefined}
+                    aria-describedby={
+                      item.disabledReason ? reasonId : undefined
+                    }
                     className={itemBase + itemDisabled}
                   >
                     {item.label}
@@ -155,19 +187,32 @@ export function Navigation({
             }
             const active = item.href === activeHref;
             return (
-              <li key={item.href}>
+              <li key={item.href} style={delay(index)} className={reveal}>
                 <Link
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  onClick={open ? close : undefined}
                   className={itemBase + (active ? itemActive : itemDefault)}
                 >
                   {item.label}
+                  <span
+                    aria-hidden="true"
+                    className="text-title text-ink-muted lg:hidden"
+                  >
+                    →
+                  </span>
                 </Link>
               </li>
             );
           })}
         </ul>
+        {footer && (
+          <div
+            style={delay(items.length)}
+            className={"-mx-3 mt-auto lg:hidden " + reveal}
+          >
+            {footer}
+          </div>
+        )}
       </div>
     </nav>
   );
