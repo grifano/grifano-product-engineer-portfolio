@@ -9,7 +9,6 @@ import { Navigation } from "@/components/Navigation";
 import { CONTACT_EMAIL, LINKEDIN_URL } from "@/lib/contacts";
 
 const items = [
-  { label: "Work", href: "#work" },
   { label: "About", href: "#about" },
   { label: "Contact", href: "#contact" },
 ];
