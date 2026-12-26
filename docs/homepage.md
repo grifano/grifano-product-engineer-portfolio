@@ -18,10 +18,11 @@
 
 **Пункти меню:** Work → `#work` · About → `#about` · Contact → `#contact`. Пункт CV додамо, коли буде оновлений файл.
 
-- **375:** ім'я зліва, «Menu» справа. Меню відкривається на весь екран поверх сторінки, закривається кнопкою, Escape або вибором пункту. Плашка «Building TachoBook» стоїть не в шапці, а над заголовком першого екрана.
+- **375:** ім'я зліва, «Menu» справа. Меню відкривається на весь екран поверх сторінки: пункти зверху, контакти внизу (пошта, LinkedIn і кнопка «Talk about your team →»). Закривається кнопкою, Escape або вибором пункту. Плашка «Building TachoBook» стоїть не в шапці, а над заголовком першого екрана.
 - **768:** ім'я, плашка і «Menu» в один рядок. Меню відкривається так само.
 - **1024:** ім'я, плашка і пункти меню в один рядок, кнопки «Menu» немає.
 - **1440:** як 1024, вміст не ширший за сторінку.
+- **Прокрутка, усі ширини:** угорі сторінки шапка прозора, після прокрутки плавно стає плаваючою плашкою й лишається зверху.
 
 **Компоненти:** Navigation, Chip.
 
@@ -119,7 +120,7 @@
 
 **Лід:** Tell me about your product and who you're looking for. A few sentences are enough.
 
-**Поруч із формою:** LinkedIn ↗ (https://www.linkedin.com/in/sorlenko) і пошта sorlenk@gmail.com. Обидва контакти лежать у `src/lib/contacts.ts`.
+**Поруч із формою:** LinkedIn ↗ (https://www.linkedin.com/in/sorlenko) і пошта contact@grifano.com. Обидва контакти лежать у `src/lib/contacts.ts`.
 
 **Форма:** тексти в таблиці нижче.
 
@@ -148,7 +149,7 @@
 | Успіх | Thank you, I got your message. I'll reply to your email within 24 hours. |
 | Прихований префікс помилки (лише скрінрідер) | Error: |
 | Мітка поля-пастки (на екрані не видно) | Leave this field empty |
-| Збій | Your message wasn't sent. Try again or email me at sorlenk@gmail.com. |
+| Збій | Your message wasn't sent. Try again or email me at contact@grifano.com. |
 
 ### Поведінка форми
 

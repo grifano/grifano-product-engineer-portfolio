@@ -14,7 +14,11 @@ interface SectionProps {
 export function Section({ id, title, split = false, children }: SectionProps) {
   const titleId = `${id}-title`;
   return (
-    <section id={id} aria-labelledby={titleId} className="px-gutter pt-section">
+    <section
+      id={id}
+      aria-labelledby={titleId}
+      className="scroll-to-heading px-gutter pt-section"
+    >
       <div
         className={`mx-auto w-full max-w-page ${split ? "lg:grid lg:grid-cols-2 lg:grid-rows-split lg:gap-x-8" : ""}`}
       >
