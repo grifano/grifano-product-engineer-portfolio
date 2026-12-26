@@ -62,7 +62,7 @@
 Лежать у `src/components`, поруч `<Компонент>.stories.tsx`. Параметри, стани й приклади — у Storybook.
 
 - **Button** — дія або перехід (з `href` стає посиланням). `variant`: `primary`, `secondary`, `quiet`; `size`: `md`, `lg`; `disabled` з `disabledReason`, `hideReason` лишає пояснення тільки скрінрідеру.
-- **FormField** — поле з підписом: `label`, `hint`, `error`, `multiline`, `id` (для посилань зі зведення помилок), `autoComplete`, `disabled` з `disabledReason`. Перед `error` сам додає прихований префікс «Error:» для скрінрідера, у текст помилки його не пиши.
+- **FormField** — поле з підписом: `label`, `hint` (під полем, зникає під час помилки), `error`, `counter` (лічильник символів), `multiline`, `id` (для посилань зі зведення помилок), `autoComplete`, `disabled` з `disabledReason`. Перед `error` сам додає прихований префікс «Error:» для скрінрідера, у текст помилки його не пиши.
 - **WorkCard** — картка кейсу, вся картка — одне посилання: `title`, `description`, `image`, `href`, `disabled` з `disabledReason`.
 - **Navigation** — меню: `items`, `activeHref`, `footer` (вміст унизу відкритого меню, у шапці це контакти). До 1024 px згортається в кнопку «Menu», меню проявляється на весь екран під шапкою. Шапка має бути `fixed` або `relative` разом із `z-*` і без `transform`.
 - **Chip** — неінтерактивна позначка, `dot` додає крапку «зараз».

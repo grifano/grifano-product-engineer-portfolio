@@ -175,6 +175,11 @@
   min-height: calc(100svh - var(--spacing-header));
 }
 
+/* Секція з двома колонками: усю зайву висоту забирає останній рядок. */
+@utility grid-rows-split {
+  grid-template-rows: auto auto auto 1fr;
+}
+
 /* Секція має власний відступ зверху: якір веде до заголовка, а не до цього відступу. */
 @utility scroll-to-heading {
   scroll-margin-top: calc(-1 * var(--spacing-section));
