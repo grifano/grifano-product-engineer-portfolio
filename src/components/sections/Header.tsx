@@ -6,7 +6,7 @@ import { Button } from "@/components/Button";
 import { Chip } from "@/components/Chip";
 import { ExternalIcon } from "@/components/ExternalIcon";
 import { Navigation } from "@/components/Navigation";
-import { CONTACT_EMAIL, LINKEDIN_URL } from "@/lib/contacts";
+import { LINKEDIN_URL } from "@/lib/contacts";
 
 const items = [
   { label: "Work", href: "#work" },
@@ -18,20 +18,9 @@ const items = [
 function MenuContacts() {
   return (
     <div className="flex flex-col gap-4 rounded-card bg-surface p-4">
-      <div className="flex items-center justify-between gap-4">
-        <div>
-          <p className="text-caption text-ink-muted">Email me</p>
-          <a
-            href={`mailto:${CONTACT_EMAIL}`}
-            className="rounded-control text-button outline-accent transition-colors duration-200 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 motion-reduce:transition-none"
-          >
-            {CONTACT_EMAIL}
-          </a>
-        </div>
-        <Button href={LINKEDIN_URL} variant="secondary">
-          LinkedIn <ExternalIcon />
-        </Button>
-      </div>
+      <Button href={LINKEDIN_URL} variant="secondary" size="lg">
+        LinkedIn <ExternalIcon />
+      </Button>
       <Button href="#contact" size="lg">
         Talk about your team <span aria-hidden="true">→</span>
       </Button>
