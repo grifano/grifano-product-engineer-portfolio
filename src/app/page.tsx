@@ -5,7 +5,6 @@ import { Header } from "@/components/sections/Header";
 import { Hero } from "@/components/sections/Hero";
 import { Process } from "@/components/sections/Process";
 import { Tools } from "@/components/sections/Tools";
-import { Work } from "@/components/sections/Work";
 
 // Порядок, id і тексти секцій: docs/homepage.md
 export default function Home() {
@@ -14,7 +13,6 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
-        <Work />
         <Process />
         <About />
         <Tools />

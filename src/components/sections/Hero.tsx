@@ -40,9 +40,6 @@ export function Hero() {
               <Button href="#contact" size="lg">
                 Talk about your team <span aria-hidden="true">→</span>
               </Button>
-              <Button href="#work" variant="secondary" size="lg">
-                View work
-              </Button>
             </div>
           </div>
 
